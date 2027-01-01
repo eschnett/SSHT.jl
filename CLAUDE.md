@@ -28,10 +28,9 @@ There are no other runtime dependencies.
 julia --project=. -e 'using Pkg; Pkg.test()'
 
 # Build the documentation locally (output in docs/build/).
-# Pkg.develop adds SSHT (with a local path) to docs/Project.toml; revert that afterwards.
-julia --project=docs -e 'using Pkg; Pkg.develop(path=pwd()); Pkg.instantiate()'
+# docs/Project.toml finds SSHT via a [sources] entry, which needs Julia 1.11 or later.
+julia --project=docs -e 'using Pkg; Pkg.instantiate()'
 julia --project=docs docs/make.jl
-git checkout docs/Project.toml
 
 # Format the code (settings in .JuliaFormatter.toml: YAS style, 4-space indent, 132-char margin)
 julia -e 'using JuliaFormatter; format(".")'

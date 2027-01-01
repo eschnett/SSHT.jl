@@ -5,6 +5,7 @@ on:
     branches: [main, master]
     tags: ['*']
   pull_request:
+  workflow_dispatch:
 
 # Cancel in-progress runs on the same branch when a new commit lands.
 concurrency:
@@ -16,6 +17,10 @@ jobs:
     name: Julia ${{ matrix.version }} / ${{ matrix.os }} / ${{ matrix.arch }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
+    permissions:
+      actions: write # julia-actions/cache deletes old caches
+      contents: read
+      id-token: write # codecov-action authenticates via OIDC
     strategy:
       fail-fast: false
       matrix:
@@ -66,12 +71,12 @@ jobs:
       - uses: julia-actions/setup-julia@v3
         with:
           version: ${{ matrix.version }}
-          arch: ${{matrix.arch}}
+          arch: ${{ matrix.arch }}
       - uses: julia-actions/cache@v3
       - uses: julia-actions/julia-buildpkg@v1
       - uses: julia-actions/julia-runtest@v1
       - uses: julia-actions/julia-processcoverage@v1
       - uses: codecov/codecov-action@v7
         with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          slug: eschnett/SSHT.jl
+          files: lcov.info
+          use_oidc: true

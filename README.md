@@ -4,10 +4,18 @@ This package is a Julia wrapper for the
 [ssht](https://astro-informatics.github.io/ssht/) library. It
 calculates spin-weighted spherical harmonic transforms.
 
-* [![Documenter](https://img.shields.io/badge/docs-dev-blue.svg)](https://eschnett.github.io/SSHT.jl/dev)
+* [![Documentation (stable)](https://img.shields.io/badge/docs-stable-blue.svg)](https://eschnett.github.io/SSHT.jl/stable)
+  [![Documentation (dev)](https://img.shields.io/badge/docs-dev-blue.svg)](https://eschnett.github.io/SSHT.jl/dev)
 * [![GitHub
   CI](https://github.com/eschnett/SSHT.jl/workflows/CI/badge.svg)](https://github.com/eschnett/SSHT.jl/actions)
 * [![Codecov](https://codecov.io/gh/eschnett/SSHT.jl/branch/main/graph/badge.svg)](https://codecov.io/gh/eschnett/SSHT.jl)
+
+## Documentation
+
+- [Stable](https://eschnett.github.io/SSHT.jl/stable): documentation
+  for the latest release
+- [Development](https://eschnett.github.io/SSHT.jl/dev): documentation
+  for the `main` branch
 
 ## Example
 
