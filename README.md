@@ -6,8 +6,7 @@ calculates spin-weighted spherical harmonic transforms.
 
 * [![Documentation (stable)](https://img.shields.io/badge/docs-stable-blue.svg)](https://eschnett.github.io/SSHT.jl/stable)
   [![Documentation (dev)](https://img.shields.io/badge/docs-dev-blue.svg)](https://eschnett.github.io/SSHT.jl/dev)
-* [![GitHub
-  CI](https://github.com/eschnett/SSHT.jl/workflows/CI/badge.svg)](https://github.com/eschnett/SSHT.jl/actions)
+* [![GitHub CI](https://github.com/eschnett/SSHT.jl/actions/workflows/CI.yml/badge.svg?branch=main)](https://github.com/eschnett/SSHT.jl/actions/workflows/CI.yml)
 * [![Codecov](https://codecov.io/gh/eschnett/SSHT.jl/branch/main/graph/badge.svg)](https://codecov.io/gh/eschnett/SSHT.jl)
 
 ## Documentation
