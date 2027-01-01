@@ -2,30 +2,31 @@ name: Documentation
 
 on:
   push:
-    branches:
-    - main
-    tags: '*'
+    branches: [main]
+    tags: ['*']
   pull_request:
+  # Run this by hand on a release tag if the tag did not trigger a build
+  workflow_dispatch:
 
 jobs:
   build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
     permissions:
-      contents: write
-    runs-on: ubuntu-latest
+      actions: write # julia-actions/cache deletes old caches
+      contents: write # Documenter pushes to gh-pages
+      pull-requests: read # Documenter checks the origin of pull requests
+      statuses: write # Documenter reports the deployment status
     steps:
-    - uses: actions/checkout@v7
-    - uses: julia-actions/setup-julia@v3
-      with:
-        version: '1.10'
-    - name: Install dependencies
-      run: |
-        julia --project=docs/ -e '
-          using Pkg
-          Pkg.develop(PackageSpec(path = pwd()))
-          Pkg.instantiate()
-        '
-    - name: Build and deploy
-      env:
-        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }} # If authenticating with GitHub Actions token
-        DOCUMENTER_KEY: ${{ secrets.DOCUMENTER_KEY }} # If authenticating with SSH deploy key
-      run: julia --project=docs/ docs/make.jl
+      - uses: actions/checkout@v7
+      - uses: julia-actions/setup-julia@v3
+        with:
+          version: '1'
+      - uses: julia-actions/cache@v3
+      - name: Install dependencies
+        run: julia --project=docs -e 'using Pkg; Pkg.instantiate()'
+      - name: Build and deploy
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }} # If authenticating with GitHub Actions token
+          DOCUMENTER_KEY: ${{ secrets.DOCUMENTER_KEY }} # If authenticating with SSH deploy key
+        run: julia --project=docs docs/make.jl

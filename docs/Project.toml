@@ -1,5 +1,9 @@
 [deps]
 Documenter = "e30172f5-a6a5-5a46-863b-614d45cd2de4"
+SSHT = "f9c319a3-ff8a-48d2-8f6c-2646455c3008"
+
+[sources]
+SSHT = {path = ".."}
 
 [compat]
 Documenter = "1"

@@ -1,6 +1,6 @@
 name = "SSHT"
 uuid = "f9c319a3-ff8a-48d2-8f6c-2646455c3008"
-version = "0.2.0"
+version = "0.2.1"
 authors = ["Erik Schnetter <schnetter@gmail.com>"]
 
 [deps]
